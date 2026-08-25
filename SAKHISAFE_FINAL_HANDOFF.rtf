@@ -1,0 +1,64 @@
+{\rtf1\ansi\deff0
+{\fonttbl{\f0 Aptos;}{\f1 Aptos Display;}}
+{\colortbl ;\red15\green118\blue110;\red194\green65\blue12;\red90\green90\blue90;}
+\paperw12240\paperh15840\margl1008\margr1008\margt936\margb936
+\fs20
+\pard\qr\cf1\b SAKHISAFE  |  FINAL HANDOFF\b0\cf0\par
+\pard\qc\sa240\f1\fs44\cf1\b SakhiSafe\line Final Delivery & Handoff Document\b0\cf0\par
+\pard\qc\f0\fs22\i Mobile product, backend foundation, operational material, and release-path summary\i0\par
+\pard\sa180\par
+\pard\tx2400\b Product:\b0\tab SakhiSafe\par
+\pard\tx2400\b Platforms:\b0\tab iPhone and Android source through Expo / React Native\par
+\pard\tx2400\b Current status:\b0\tab Review build and controlled-pilot foundation\par
+\pard\tx2400\b Purpose:\b0\tab Meeting, partner review, technical handoff, and release preparation\par
+\pard\tx2400\b Important boundary:\b0\tab The current build does not confirm live delivery to police, volunteers, trusted contacts, or emergency services.\par
+\pard\sa180\par
+\pard\f1\fs28\cf1\b 1. Executive handoff summary\b0\cf0\f0\fs20\par
+\pard\sa120 The delivered SakhiSafe package combines a branded cross-platform mobile application, a future-ready server and database foundation, privacy and pilot documentation, three audience-specific slide decks, three speaker scripts, and Android/iOS release handoff material. The product is deliberately honest about its present scope: it supports a local in-app SOS session, local trusted-contact setup, consent-first foreground location attempt, and device emergency dial action, but does not yet operate as a live emergency dispatch or cross-platform alert delivery service.\par
+\pard\sa120 The next stage is a governed pilot, not an uncontrolled public launch. It requires signed operating roles, trained recipients, safeguarding procedures, lawful data handling, production push credentials, physical-device testing, and final store-owner steps.\par
+\pard\f1\fs28\cf1\b 2. Delivered product capabilities\b0\cf0\f0\fs20\par
+\pard\sa80\b In-app SOS.\b0\tab A press-and-hold action starts a local safety session with visual and haptic feedback. No external alert is claimed or fabricated.\par
+\pard\sa80\b Trusted contacts.\b0\tab Users can add and remove private local contacts. The review build does not send them a message.\par
+\pard\sa80\b Location.\b0\tab The app requests foreground location permission only in an active safety session and can attempt a current position. No position is remotely delivered in the current mobile flow.\par
+\pard\sa80\b Emergency call.\b0\tab The app opens a device telephone action for the locally configured emergency number. The app cannot confirm a call was answered or completed.\par
+\pard\sa80\b Server foundation.\b0\tab tRPC procedures and Drizzle entities cover device registrations, pseudonymous incidents, opaque capsules, and audit events. The foundation is not yet connected to the mobile SOS flow or push providers.\par
+\pard\sa80\b Branding and accessibility.\b0\tab SakhiSafe identity, generated icon assets, accessible labels, large touch targets, and status language are included. Physical-device accessibility validation remains required.\par
+\pard\f1\fs28\cf1\b 3. Research-informed product rationale\b0\cf0\f0\fs20\par
+\pard\sa120 WHO identifies violence against women as a major public-health and gender-equality issue that requires a multisectoral response. UN Women's Safe Cities work supports locally developed, comprehensive approaches with governments, women's organisations, and other partners. A systematic review of mobile applications addressing violence against women found emergency apps common but called for stronger attention to data security, personal safety, efficacy, and prevention. SakhiSafe therefore uses a controlled-pilot model, a minimum-data approach, and clear non-claims rather than an unvetted public alert network.\par
+\pard\sa80\b Evidence-informed idea: Multisectoral response.\b0\tab Municipal, police liaison, women's-support, safeguarding, and technical roles are required before live referral.\par
+\pard\sa80\b Evidence-informed idea: Avoid false assurance.\b0\tab The UI distinguishes local SOS status from sent, received, acknowledged, and escalated states.\par
+\pard\sa80\b Evidence-informed idea: Privacy risk management.\b0\tab The design uses pseudonymous incidents, opaque location capsule direction, audit events, consent-first location, and no data monetisation.\par
+\pard\sa80\b Evidence-informed idea: Prevention and support.\b0\tab The delivery includes pilot governance, dispatcher SOP, communication limits, and evaluation considerations instead of only an emergency button.\par
+\pard\f1\fs28\cf1\b 4. Included folder contents\b0\cf0\f0\fs20\par
+\pard\sa80\b mobile-app/\b0\tab Expo React Native source, Node/tRPC backend, Drizzle schema/migration, tests, configuration, and technical documentation.\par
+\pard\sa80\b android-release/ and ios-release/\b0\tab Store-release readiness and upload handoff material.\par
+\pard\sa80\b presentations/\b0\tab District-administration, police-department, and technical-staff deck source folders.\par
+\pard\sa80\b scripts/\b0\tab Separate and combined speaker scripts for all three audiences.\par
+\pard\sa80\b briefs/\b0\tab Smart-city pilot proposal, police technical briefing, and dispatcher ephemeral-location SOP structure.\par
+\pard\sa80\b SAKHISAFE_LITERATURE_AND_CONCEPT_RATIONALE.md\b0\tab Research-informed literature, ideas, product gist, principles, and references.\par
+\pard\sa80\b SAKHISAFE_PRD.md\b0\tab Functional, privacy, technical, pilot, and release requirements.\par
+\pard\f1\fs28\cf1\b 5. Technical architecture snapshot\b0\cf0\f0\fs20\par
+\pard\sa120 The mobile client uses Expo SDK 54, React Native, TypeScript, Expo Router, AsyncStorage, Expo Haptics, Expo Location, and React Native Linking. The backend foundation uses Node/Express, tRPC, Drizzle ORM, and a MySQL-compatible schema. The data model includes device registrations, safety incidents, safety alerts, opaque location capsules, and safety audit events; raw location is intentionally not stored in the primary incident record.\par
+\pard\sa120 The architecture is prepared for a future cross-platform alert channel in which a shared incident schema can route from an iPhone to an Android recipient or vice versa. Actual delivery requires APNs, Firebase Cloud Messaging, secure device registration, recipient consent, retries, duplicate prevention, audit logging, and testing. None of those delivery functions should be represented as active until implemented and validated.\par
+\pard\f1\fs28\cf1\b 6. Required external approvals and release gates\b0\cf0\f0\fs20\par
+\pard\sa80\b Apple Developer / Google Play accounts and signing.\b0\tab Signed IPA and AAB/APK artifacts cannot be legitimately created or submitted without the account owner's credentials and store workflow.\par
+\pard\sa80\b Physical-device testing.\b0\tab Validates permissions, haptics, telephone action, accessibility, background behaviour, and store-specific device conditions.\par
+\pard\sa80\b APNs / FCM credentials.\b0\tab Required for future iPhone-to-Android and Android-to-iPhone push delivery.\par
+\pard\sa80\b Police / control-room protocol.\b0\tab Required before any official referral, acknowledgement, or emergency-service claim.\par
+\pard\sa80\b Safeguarding and privacy review.\b0\tab Required because the product concerns distress, identity, location, and possible abuse contexts.\par
+\pard\sa80\b Store disclosures.\b0\tab Location, notification, data-safety, privacy, emergency-claim, and account disclosures must match the final implementation.\par
+\pard\f1\fs28\cf1\b 7. Recommended meeting message\b0\cf0\f0\fs20\par
+\pard\li360\ri360\sa120\i\cf1 SakhiSafe is ready for controlled pilot validation. The mobile experience, privacy-aware backend foundation, governance materials, and meeting decks are complete. Live cross-platform delivery, police integration, and store submission remain intentionally controlled approval gates—not unverified product claims.\i0\cf0\par
+\pard\f1\fs28\cf1\b 8. Next recommended actions\b0\cf0\f0\fs20\par
+\pard\fi-240\li480\sa60\bullet\tab Approve a small pilot governance group that includes municipal, police liaison, women's-support, safeguarding, privacy, and technical representatives.\par
+\pard\fi-240\li480\sa60\bullet\tab Use the district, police, and technical decks to agree scope, response boundaries, ownership, and a written dispatcher/referral SOP.\par
+\pard\fi-240\li480\sa60\bullet\tab Complete threat modelling, privacy impact assessment, accessibility review, and physical iPhone/Android tests before enabling any external delivery.\par
+\pard\fi-240\li480\sa60\bullet\tab Configure production APNs and FCM only after the recipient model, user consent, and operational ownership are approved.\par
+\pard\fi-240\li480\sa60\bullet\tab Use the Android and iOS handoff checklists before store submission; do not submit until the final implementation and disclosures align.\par
+\pard\f1\fs28\cf1\b 9. Reference sources\b0\cf0\f0\fs20\par
+\pard\sa60 [1] World Health Organization. Violence against women. https://www.who.int/news-room/fact-sheets/detail/violence-against-women\par
+\pard\sa60 [2] UN Women. Creating safe and empowering public spaces with women and girls. https://www.unwomen.org/en/what-we-do/ending-violence-against-women/creating-safe-public-spaces\par
+\pard\sa60 [3] Eisenhut, K. et al. Mobile applications addressing violence against women: a systematic review. BMJ Global Health, 2020. https://pubmed.ncbi.nlm.nih.gov/32399255/\par
+\pard\sa60 [4] National Institute of Standards and Technology. Privacy Framework. https://www.nist.gov/privacy-framework\par
+\pard\sa180\qc\fs16\cf3 SakhiSafe — controlled-pilot review material; not a live emergency-dispatch commitment.\cf0\par
+}

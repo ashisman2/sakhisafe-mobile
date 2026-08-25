@@ -1,8 +1,8 @@
-# SafeHer Connect Mobile Interface Design
+# SakhiSafe Mobile Interface Design
 
 ## Product direction
 
-SafeHer Connect is a privacy-first, one-handed safety companion for women who may need to request help discreetly. The interface should feel calm, direct, and trustworthy rather than alarming. It should follow mainstream iOS Human Interface Guidelines while remaining natural on Android: large touch targets, clear hierarchy, predictable navigation, strong contrast, safe-area handling, visible feedback, and no unnecessary motion.
+SakhiSafe is a privacy-first, one-handed safety companion for women who may need to request help discreetly. The interface should feel calm, direct, and trustworthy rather than alarming. It should follow mainstream iOS Human Interface Guidelines while remaining natural on Android: large touch targets, clear hierarchy, predictable navigation, strong contrast, safe-area handling, visible feedback, and no unnecessary motion.
 
 The pilot build is a **local-first experience**. It stores user-selected trusted contacts and safety preferences on the device for the prototype, with explicit messaging that real emergency delivery and police coordination require an approved backend and local operating protocol. The app must never claim guaranteed rescue, instant police attendance, continuous monitoring, complete anonymity, or confirmed delivery unless a real service has acknowledged the action.
 
@@ -26,7 +26,7 @@ Use a simple iOS-style tab bar with **Home**, **Trusted Contacts**, and **Settin
 
 ### First-use setup
 
-1. User opens SafeHer Connect and sees a concise explanation of the privacy model and service limitations.
+1. User opens SakhiSafe and sees a concise explanation of the privacy model and service limitations.
 2. User chooses an optional display name for the device-local experience and sets a local emergency number.
 3. User adds at least one trusted contact or chooses “Set up later.”
 4. User selects a default location-sharing duration and notification style.

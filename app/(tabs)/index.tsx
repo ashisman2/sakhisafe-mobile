@@ -18,7 +18,7 @@ import {
 import { ScreenContainer } from "@/components/screen-container";
 import { useColors } from "@/hooks/use-colors";
 
-const STORAGE_KEY = "safeher.local.settings.v1";
+const STORAGE_KEY = "sakhisafe.local.settings.v1";
 const DEFAULT_EMERGENCY_NUMBER = "112";
 
 type Contact = { id: string; name: string; relationship: string; route: string };
@@ -151,7 +151,7 @@ export default function HomeScreen() {
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.topRow}>
           <View>
-            <Text style={[styles.eyebrow, { color: colors.primary }]}>SAFEHER CONNECT</Text>
+            <Text style={[styles.eyebrow, { color: colors.primary }]}>SAKHISAFE</Text>
             <Text style={[styles.title, { color: colors.foreground }]}>Your safety, on your terms.</Text>
           </View>
           <View style={[styles.statusDot, { backgroundColor: statusTone }]} />

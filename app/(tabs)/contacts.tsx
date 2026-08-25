@@ -7,7 +7,7 @@ import { useColors } from "@/hooks/use-colors";
 
 type Contact = { id: string; name: string; relationship: string; route: string };
 type Settings = { contacts: Contact[] };
-const STORAGE_KEY = "safeher.local.settings.v1";
+const STORAGE_KEY = "sakhisafe.local.settings.v1";
 
 export default function ContactsScreen() {
   const colors = useColors();

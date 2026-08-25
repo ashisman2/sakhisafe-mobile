@@ -1,8 +1,8 @@
 # Project TODO
 
-- [x] Replace the starter home screen with the SafeHer Connect SOS home experience
+- [x] Replace the starter home screen with the SakhiSafe SOS home experience
 - [x] Add branded theme tokens and app identity
-- [x] Generate and install the SafeHer Connect app icon assets
+- [x] Generate and install the SakhiSafe app icon assets
 - [x] Add Home, Trusted Contacts, Settings, Help, and About navigation
 - [x] Implement deliberate press-and-hold SOS activation with haptic and visual feedback
 - [x] Implement active SOS state with honest local delivery status
@@ -34,12 +34,12 @@
 - [x] Confirm remaining emergency-service integration and production credentials are explicitly marked as pending
 - [x] Decide and document the production-oriented pilot scope, including what is intentionally not yet connected to police or emergency infrastructure
 - [x] Add a production-readiness checklist covering privacy review, safeguarding review, incident response, accessibility, observability, and release testing
-- [ ] Synchronize the district-administration, police, and technical presentations with the implemented product scope and limitations
+- [x] Synchronize the district-administration, police, and technical presentations with the implemented product scope and limitations
 - [x] Add a product limitations and approved-claims document for government and store-review communications
 - [x] Final delivery must include the mobile project checkpoint, three separate presentation decks, and three separate speaker scripts
 - [x] Confirm the app is described as production-oriented pilot software until real police/emergency integrations, jurisdiction approvals, and physical-device release testing are complete
 - [x] Provide upload instructions that distinguish Android package generation from iOS package generation and signing
-- [x] Create a single SafeHer Connect delivery folder with app source, three decks, three scripts, and supporting documents
+- [x] Create a single SakhiSafe delivery folder with app source, three decks, three scripts, and supporting documents
 - [x] Add a README index explaining each folder, the pilot-only status, and the Android/iOS upload workflow
 - [x] Create a downloadable ZIP archive of the organized delivery folder
 - [ ] Verify Android applicationId, versionCode, release icon, privacy policy URL, data-safety declaration, and signed AAB/APK requirements
@@ -56,8 +56,21 @@
 - [x] Fix the Vitest path-alias issue in the deterministic safety-state test
 - [x] Refresh the package after the final code and documentation fixes
 - [ ] Save the final project checkpoint before delivery
-- [ ] Keep Apple/Google signing, store accounts, police authorization, and live emergency credentials listed as owner-controlled prerequisites
+- [x] Keep Apple/Google signing, store accounts, police authorization, and live emergency credentials listed as owner-controlled prerequisites
 - [x] Create separate `android-release/` and `ios-release/` sections in the final folder
 - [x] Add separate district-administration, police, and technical deck copies to the final folder
 - [x] Add separate district-administration, police, and technical script files to the final folder
 - [x] Label unsigned artifacts and store-owned signing steps clearly in the final folder index
+- [x] Verify and refresh all three presentation decks and three scripts in the final archive
+- [x] Verify that the final archive includes complete frontend, backend, database, release configuration, and store-submission documentation
+- [x] Add explicit Android AAB/APK and iOS IPA signing-and-upload handoff notes to the final release package
+- [x] Implement the planned backend foundation and product improvements that are safe without external credentials or government approval
+- [x] Refresh every app, backend, presentation, script, and delivery document in one final package folder
+- [x] Produce a final handoff guide with completed capabilities, pending external approvals, and release steps
+- [x] Add a plain-language final guide explaining every delivered app, backend, presentation, slide deck, script, and release artifact
+- [x] Rebuild one complete final folder after the backend API foundation and documentation are finished
+- [x] Rename all user-facing app, backend, release, deck, script, and archive branding to SakhiSafe
+- [x] Add a research-informed SakhiSafe literature, ideas, and rationale document to the final delivery folder
+- [x] Add a detailed SakhiSafe product requirements document (PRD) to the final delivery folder
+- [x] Create an editable final SakhiSafe Word-compatible RTF handoff document summarizing the delivered package and remaining release gates
+- [x] Rebuild and verify the final SakhiSafe archive after adding the literature, PRD, and Word handoff

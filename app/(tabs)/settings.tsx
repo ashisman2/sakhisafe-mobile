@@ -5,7 +5,7 @@ import { Alert, Pressable, StyleSheet, Switch, Text, TextInput, View } from "rea
 import { ScreenContainer } from "@/components/screen-container";
 import { useColors } from "@/hooks/use-colors";
 
-const STORAGE_KEY = "safeher.local.settings.v1";
+const STORAGE_KEY = "sakhisafe.local.settings.v1";
 
 type Settings = { emergencyNumber?: string; locationDuration?: string; neutralNotifications?: boolean };
 
@@ -39,7 +39,7 @@ export default function SettingsScreen() {
         <View style={styles.choiceRow}>{["5 minutes", "15 minutes", "30 minutes"].map((choice) => <Pressable key={choice} onPress={() => save({ locationDuration: choice })} style={[styles.choice, { borderColor: settings.locationDuration === choice ? colors.primary : colors.border, backgroundColor: settings.locationDuration === choice ? "#E4F1F0" : colors.surface }]}><Text style={[styles.choiceText, { color: settings.locationDuration === choice ? colors.primary : colors.foreground }]}>{choice}</Text></Pressable>)}</View>
       </View>
       <View style={[styles.settingRow, { borderBottomColor: colors.border }]}><View style={styles.rowCopy}><Text style={[styles.sectionTitle, { color: colors.foreground }]}>Neutral notifications</Text><Text style={[styles.sectionBody, { color: colors.muted }]}>Avoid revealing safety information on the lock screen.</Text></View><Switch value={settings.neutralNotifications} onValueChange={(value) => save({ neutralNotifications: value })} trackColor={{ false: colors.border, true: colors.primary }} /></View>
-      <Pressable onPress={() => Alert.alert("About this build", "SafeHer Connect is a pilot-ready review build. It does not yet confirm delivery to volunteers, police, or emergency services.")} style={({ pressed }) => [styles.about, { borderColor: colors.border }, pressed && styles.pressed]}><Text style={[styles.aboutText, { color: colors.primary }]}>About SafeHer Connect</Text></Pressable>
+      <Pressable onPress={() => Alert.alert("About this build", "SakhiSafe is a pilot-ready review build. It does not yet confirm delivery to volunteers, police, or emergency services.")} style={({ pressed }) => [styles.about, { borderColor: colors.border }, pressed && styles.pressed]}><Text style={[styles.aboutText, { color: colors.primary }]}>About SakhiSafe</Text></Pressable>
     </ScreenContainer>
   );
 }

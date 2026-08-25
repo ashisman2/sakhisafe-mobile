@@ -1,8 +1,8 @@
-# SafeHer Connect Release Readiness
+# SakhiSafe Release Readiness
 
 ## Current status
 
-The project is a validated **production-oriented pilot review build**. TypeScript, lint, and the available unit-test suite pass. The Expo project is configured for portrait iPhone and Android builds, the brand name is set, the app icon assets are present, location permission copy is configured, and the core local-first SOS, trusted-contact, privacy, and emergency-number flows are implemented.
+The SakhiSafe project is a validated **production-oriented pilot review build**. TypeScript, lint, and the available unit-test suite pass. The Expo project is configured for portrait iPhone and Android builds, the brand name is set, the app icon assets are present, location permission copy is configured, and the core local-first SOS, trusted-contact, privacy, and emergency-number flows are implemented.
 
 This status does not mean the app is ready for live emergency use or that signed store binaries have been created. The current app does not confirm delivery to volunteers, police, or emergency services. It must not be marketed as guaranteeing rescue, instant police attendance, continuous monitoring, or complete anonymity.
 
@@ -23,4 +23,4 @@ Use the platform’s Publish workflow from a saved checkpoint to generate the re
 
 ## Recommended tomorrow-facing statement
 
-“SafeHer Connect is ready for controlled pilot validation. The visible mobile experience and safety controls are in place. Live cross-platform dispatch, police integration, jurisdiction approvals, store signing, and physical-device release testing are the next controlled gates before public emergency use.”
+“SakhiSafe is ready for controlled pilot validation. The visible mobile experience and safety controls are in place. Live cross-platform dispatch, police integration, jurisdiction approvals, store signing, and physical-device release testing are the next controlled gates before public emergency use.”
