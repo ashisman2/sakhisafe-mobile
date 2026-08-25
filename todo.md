@@ -55,7 +55,7 @@
 - [ ] Treat routine implementation choices as approved and proceed without further preference questions
 - [x] Fix the Vitest path-alias issue in the deterministic safety-state test
 - [x] Refresh the package after the final code and documentation fixes
-- [ ] Save the final project checkpoint before delivery
+- [x] Save the final project checkpoint before delivery
 - [x] Keep Apple/Google signing, store accounts, police authorization, and live emergency credentials listed as owner-controlled prerequisites
 - [x] Create separate `android-release/` and `ios-release/` sections in the final folder
 - [x] Add separate district-administration, police, and technical deck copies to the final folder
