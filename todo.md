@@ -51,9 +51,13 @@
 - [ ] Add a visible in-app safety disclaimer and approved-claims wording
 - [ ] Add deterministic SOS and trusted-contact tests if the current test setup permits it
 - [x] Re-run release configuration validation after all fixes
-- [ ] Rebuild the final organized package after the audit
+- [x] Rebuild the final organized package after the audit
 - [ ] Treat routine implementation choices as approved and proceed without further preference questions
 - [x] Fix the Vitest path-alias issue in the deterministic safety-state test
-- [ ] Refresh the package after the final code and documentation fixes
+- [x] Refresh the package after the final code and documentation fixes
 - [ ] Save the final project checkpoint before delivery
 - [ ] Keep Apple/Google signing, store accounts, police authorization, and live emergency credentials listed as owner-controlled prerequisites
+- [x] Create separate `android-release/` and `ios-release/` sections in the final folder
+- [x] Add separate district-administration, police, and technical deck copies to the final folder
+- [x] Add separate district-administration, police, and technical script files to the final folder
+- [x] Label unsigned artifacts and store-owned signing steps clearly in the final folder index
