@@ -1,0 +1,59 @@
+# Project TODO
+
+- [x] Replace the starter home screen with the SafeHer Connect SOS home experience
+- [x] Add branded theme tokens and app identity
+- [x] Generate and install the SafeHer Connect app icon assets
+- [x] Add Home, Trusted Contacts, Settings, Help, and About navigation
+- [x] Implement deliberate press-and-hold SOS activation with haptic and visual feedback
+- [x] Implement active SOS state with honest local delivery status
+- [x] Implement local trusted-contact management
+- [x] Implement local emergency-number configuration and call action
+- [x] Implement privacy settings and neutral notification preferences
+- [x] Implement local safety test mode without fake emergency delivery
+- [x] Implement consent-first location permission and location-sharing state
+- [ ] Add pilot-ready backend referral integration after the local flow is validated
+- [ ] Add encrypted recipient-specific SOS payload integration after protocol review
+- [ ] Add police/coordinator acknowledgement and escalation status integration
+- [ ] Add short-lived location capsule expiry and revocation handling
+- [x] Add accessibility labels, large touch targets, and screen-reader support
+- [x] Add deterministic unit tests for SOS state transitions and expiry
+- [x] Add deterministic tests for trusted-contact persistence and validation
+- [x] Run TypeScript, lint, and test checks
+- [ ] Verify iPhone and Android behaviour on physical devices
+- [x] Read todo.md before creating the first checkpoint
+- [ ] Add a shared platform-independent alert schema for iPhone and Android
+- [ ] Support cross-platform recipient registration with platform-specific delivery tokens
+- [ ] Add server-side fan-out so iPhone-to-Android and Android-to-iPhone alerts use the same incident channel
+- [ ] Add push delivery handling for Apple Push Notification service and Firebase Cloud Messaging
+- [ ] Add in-app refresh and fallback status when push delivery is delayed or unavailable
+- [ ] Add SMS/voice fallback only after user consent and jurisdiction-specific emergency review
+- [ ] Test duplicate prevention, expiry, acknowledgement, and delivery-status consistency across platforms
+- [x] Finish the cross-platform MVP for the upload-ready review build
+- [x] Configure distinct iOS and Android release identifiers without changing the app slug
+- [x] Document that APK/IPA generation and store signing occur through the platform Publish workflow
+- [x] Confirm remaining emergency-service integration and production credentials are explicitly marked as pending
+- [x] Decide and document the production-oriented pilot scope, including what is intentionally not yet connected to police or emergency infrastructure
+- [x] Add a production-readiness checklist covering privacy review, safeguarding review, incident response, accessibility, observability, and release testing
+- [ ] Synchronize the district-administration, police, and technical presentations with the implemented product scope and limitations
+- [x] Add a product limitations and approved-claims document for government and store-review communications
+- [x] Final delivery must include the mobile project checkpoint, three separate presentation decks, and three separate speaker scripts
+- [x] Confirm the app is described as production-oriented pilot software until real police/emergency integrations, jurisdiction approvals, and physical-device release testing are complete
+- [x] Provide upload instructions that distinguish Android package generation from iOS package generation and signing
+- [x] Create a single SafeHer Connect delivery folder with app source, three decks, three scripts, and supporting documents
+- [x] Add a README index explaining each folder, the pilot-only status, and the Android/iOS upload workflow
+- [x] Create a downloadable ZIP archive of the organized delivery folder
+- [ ] Verify Android applicationId, versionCode, release icon, privacy policy URL, data-safety declaration, and signed AAB/APK requirements
+- [ ] Verify iOS bundle identifier, version, app privacy details, permission copy, App Store metadata, and signed IPA requirements
+- [ ] Obtain and configure the owner’s Apple Developer and Google Play signing credentials through the secure release workflow
+- [ ] Complete store review disclosures for location, notifications, contacts, emergency claims, and user data handling
+- [ ] Complete physical iPhone and Android release testing before claiming upload readiness
+- [ ] Audit all remaining limitations and classify each as fixable in code, requiring credentials, or requiring government approval
+- [ ] Add a visible in-app safety disclaimer and approved-claims wording
+- [ ] Add deterministic SOS and trusted-contact tests if the current test setup permits it
+- [x] Re-run release configuration validation after all fixes
+- [ ] Rebuild the final organized package after the audit
+- [ ] Treat routine implementation choices as approved and proceed without further preference questions
+- [x] Fix the Vitest path-alias issue in the deterministic safety-state test
+- [ ] Refresh the package after the final code and documentation fixes
+- [ ] Save the final project checkpoint before delivery
+- [ ] Keep Apple/Google signing, store accounts, police authorization, and live emergency credentials listed as owner-controlled prerequisites
