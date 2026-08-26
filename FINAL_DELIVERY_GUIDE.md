@@ -17,6 +17,7 @@ The product is intentionally honest: it does **not** claim automatic rescue, gua
 | **Privacy settings** | Stores the local emergency number, a 5/15/30-minute sharing preference, and neutral-notification preference. |
 | **Pilot push registration** | Adds explicit, signed-in, physical-device opt-in for neutral SakhiSafe pilot alerts. The app prepares an Expo token only when the EAS project configuration is present. |
 | **Accessibility** | Uses large targets, screen-reader labels for SOS, readable status copy, and a one-handed mobile layout. |
+| **Public website** | Provides a responsive web landing page with the SakhiSafe mission, privacy model, pilot pathway, and careful non-claims; native app navigation remains unchanged. |
 
 ## What is included in the backend foundation
 
@@ -45,6 +46,7 @@ The backend stores **no raw map location in the incident record**. A location ca
 | `scripts/` | Separate speaker scripts for district administration, police, and technical staff. |
 | `briefs/` | The smart-city pilot proposal, police technical briefing, and dispatcher SOP structure. |
 | `mobile-app/PUSH_NOTIFICATION_CONFIGURATION.md` | APNs/FCM/EAS activation instructions, current safeguards, and physical-device test sequence. |
+| `mobile-app/WEBSITE_PUBLISHING_GUIDE.md` | Public-site content, verification, and web publication handoff. |
 
 ## Final handoff path
 

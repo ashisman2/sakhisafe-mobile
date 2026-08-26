@@ -11,6 +11,7 @@ This is the master index for the SakhiSafe delivery package. The final archive c
 | Database | `mobile-app/drizzle/` | Drizzle schema, generated SQL migration, and the user/incident/device/capsule/audit data model. |
 | App configuration | `mobile-app/app.config.ts`, `mobile-app/package.json` | Brand, platform permissions, bundle configuration, and dependency lock file. |
 | Tests | `mobile-app/tests/` | Deterministic SOS lifecycle, app-configuration, and disabled-by-default push-foundation test coverage. |
+| Public website | `mobile-app/app/(tabs)/index.web.tsx`, `mobile-app/app/(tabs)/_layout.web.tsx` | Responsive public SakhiSafe website for the web route, without changing native iPhone/Android navigation. |
 | Release notes | `android-release/`, `ios-release/`, `mobile-app/RELEASE_READINESS.md` | Store handoff requirements and boundaries. |
 
 ## Delivered meeting materials
@@ -30,6 +31,8 @@ This is the master index for the SakhiSafe delivery package. The final archive c
 | `SAKHISAFE_FINAL_HANDOFF.rtf` | Editable Microsoft Word-compatible final handoff document for meeting and partner review. |
 | `RESEARCH_SOURCE_NOTES.md` | Verified research-source notes used to support the literature and PRD. |
 | `PUSH_NOTIFICATION_CONFIGURATION.md` | APNs/FCM/EAS activation checklist, encrypted-token design, safeguards, and physical-device verification sequence. |
+| `WEBSITE_PUBLISHING_GUIDE.md` | Public-site content scope, verification result, and publication handoff. |
+| `WEBSITE_REVIEW_NOTES.md` | Visual direction, tested interaction, safety-copy boundaries, and review record. |
 
 ## What requires the owner or government partner
 

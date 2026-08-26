@@ -79,3 +79,7 @@
 - [x] Preserve live APNs and FCM delivery behind owner-controlled Apple, Firebase, EAS, and secure key activation gates
 - [x] Test all available mobile configuration, backend push, safety-state, type, lint, and production-build checks
 - [x] Refresh the final Word-compatible handoff, three presentation-deck source folders, release docs, and one verified SakhiSafe archive
+- [x] Restart the reported SakhiSafe development-service interruption and confirm the mobile preview and backend health response
+- [x] Define and implement a publishable SakhiSafe public website without changing the native iPhone and Android product flows
+- [x] Validate the public website across desktop and mobile layouts and document the publication path
+- [x] Add the finished public website materials to the final SakhiSafe delivery package
