@@ -2,7 +2,7 @@
 
 ## Current status
 
-The SakhiSafe project is a validated **production-oriented pilot review build**. TypeScript, lint, and the available unit-test suite pass. The Expo project is configured for portrait iPhone and Android builds, the brand name is set, the app icon assets are present, location permission copy is configured, and the core local-first SOS, trusted-contact, privacy, and emergency-number flows are implemented.
+The SakhiSafe project is a validated **production-oriented pilot review build**. TypeScript, lint, and the available unit-test suite pass. The Expo project is configured for portrait iPhone and Android builds, the brand name is set, the app icon assets are present, location permission copy is configured, and the core local-first SOS, trusted-contact, privacy, emergency-number, and opt-in pilot push-registration flows are implemented.
 
 This status does not mean the app is ready for live emergency use or that signed store binaries have been created. The current app does not confirm delivery to volunteers, police, or emergency services. It must not be marketed as guaranteeing rescue, instant police attendance, continuous monitoring, or complete anonymity.
 
@@ -14,7 +14,7 @@ This status does not mean the app is ready for live emergency use or that signed
 | iPhone release | Configure the final bundle identifier, Apple Developer signing, App Store Connect record, privacy nutrition labels, permission disclosures, screenshots, and signed IPA. | App owner / release manager |
 | Emergency operations | Approve the local police/emergency referral protocol, coverage window, escalation thresholds, fallback route, and responder accountability. | District and police partners |
 | Data protection | Complete jurisdiction-specific privacy, retention, safeguarding, threat-model, and incident-response review. | Privacy and safeguarding leads |
-| Cross-platform alerts | Connect and validate the approved server-side alert channel, including Apple Push Notification service and Firebase Cloud Messaging handling, acknowledgement states, deduplication, expiry, and outage behaviour. | Technical team |
+| Cross-platform alerts | Configure EAS project identity, APNs credentials, FCM V1 credentials, server-only push-token encryption, controlled activation, acknowledgement states, deduplication, expiry, and outage behaviour. The current code has native opt-in, encrypted token-at-rest, neutral payload, and audit foundations but delivery remains disabled. | Technical team / account owner |
 | Device validation | Test on representative physical iPhone and Android devices, including lock state, permissions, reboot, network loss, notification delay, and emergency-call behaviour. | QA and operational team |
 
 ## Correct upload path

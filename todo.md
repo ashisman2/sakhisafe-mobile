@@ -74,3 +74,8 @@
 - [x] Add a detailed SakhiSafe product requirements document (PRD) to the final delivery folder
 - [x] Create an editable final SakhiSafe Word-compatible RTF handoff document summarizing the delivered package and remaining release gates
 - [x] Rebuild and verify the final SakhiSafe archive after adding the literature, PRD, and Word handoff
+- [x] Restore and integrate native Expo push registration and notification handling in both final SakhiSafe iPhone and Android apps
+- [x] Add server-side encrypted Expo token storage, guarded dispatch, and delivery-audit foundations
+- [x] Preserve live APNs and FCM delivery behind owner-controlled Apple, Firebase, EAS, and secure key activation gates
+- [x] Test all available mobile configuration, backend push, safety-state, type, lint, and production-build checks
+- [x] Refresh the final Word-compatible handoff, three presentation-deck source folders, release docs, and one verified SakhiSafe archive

@@ -25,6 +25,7 @@ const bundleId =
 // e.g., "space.manus.my.app.t20240115103045" -> "manus20240115103045"
 const timestamp = bundleId.split(".").pop()?.replace(/^t/, "") ?? "";
 const schemeFromBundleId = `manus${timestamp}`;
+const easProjectId = process.env.EXPO_PUBLIC_EAS_PROJECT_ID ?? "";
 
 const env = {
   // App branding - update these values directly (do not use env vars)
@@ -45,6 +46,7 @@ const config: ExpoConfig = {
   orientation: "portrait",
   icon: "./assets/images/icon.png",
   scheme: env.scheme,
+  extra: easProjectId ? { eas: { projectId: easProjectId } } : undefined,
   userInterfaceStyle: "automatic",
   newArchEnabled: true,
   ios: {
@@ -86,6 +88,13 @@ const config: ExpoConfig = {
   },
   plugins: [
     "expo-router",
+    [
+      "expo-notifications",
+      {
+        defaultChannel: "sakhisafe-safety",
+        enableBackgroundRemoteNotifications: false,
+      },
+    ],
     [
       "expo-location",
       {

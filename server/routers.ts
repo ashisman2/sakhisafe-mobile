@@ -5,6 +5,7 @@ import * as db from "./db";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { protectedProcedure, publicProcedure, router } from "./_core/trpc";
+import { decryptPushToken, dispatchPrivateSafetyPush, encryptPushToken, isExpoPushToken, isPushDeliveryEnabled, isPushTokenStorageReady } from "./push";
 
 const incidentId = z.string().uuid();
 
@@ -28,12 +29,15 @@ export const appRouter = router({
         z.object({
           deviceId: z.string().min(8).max(128),
           platform: z.enum(["ios", "android"]),
-          tokenCiphertext: z.string().min(16).max(20_000).optional(),
+          expoPushToken: z.string().min(16).max(2_000),
         }),
       )
       .mutation(async ({ ctx, input }) => {
-        await db.registerDevice({ userId: ctx.user.id, ...input });
-        return { success: true } as const;
+        if (!isPushTokenStorageReady()) throw new Error("Secure push-token storage is not configured. Registration remains disabled.");
+        if (!isExpoPushToken(input.expoPushToken)) throw new Error("Only Expo push tokens are accepted by the SakhiSafe cross-platform delivery gateway.");
+        await db.registerDevice({ userId: ctx.user.id, deviceId: input.deviceId, platform: input.platform, tokenCiphertext: encryptPushToken(input.expoPushToken) });
+        await db.createAuditEvent({ actorUserId: ctx.user.id, action: "device.push_registered", metadata: JSON.stringify({ platform: input.platform, provider: "expo" }) });
+        return { success: true, liveDeliveryEnabled: isPushDeliveryEnabled() } as const;
       }),
   }),
 
@@ -92,6 +96,38 @@ export const appRouter = router({
     listMyCapsules: protectedProcedure
       .input(z.object({ incidentId }))
       .query(({ ctx, input }) => db.listCapsulesForOwnedIncident(input.incidentId, ctx.user.id)),
+
+    dispatchMyPilotPushTest: protectedProcedure
+      .input(z.object({ incidentId }))
+      .mutation(async ({ ctx, input }) => {
+        const incident = await db.getOwnedIncident(input.incidentId, ctx.user.id);
+        if (!incident || incident.status === "closed" || incident.status === "revoked" || incident.status === "expired") throw new Error("An active SakhiSafe safety session is required for a push test.");
+        const devices = await db.listActivePushDevicesForUser(ctx.user.id);
+        if (devices.length === 0) return { status: "no-registered-device" as const, queued: 0, failed: 0 };
+
+        let queued = 0;
+        let failed = 0;
+        for (const device of devices) {
+          const alertId = randomUUID();
+          await db.createSafetyAlert({ id: alertId, incidentId: incident.id, recipientUserId: ctx.user.id, channel: "push" });
+          try {
+            const result = await dispatchPrivateSafetyPush({ expoPushToken: decryptPushToken(device.tokenCiphertext!), alertId, incidentPublicId: incident.publicId });
+            if (result.status === "accepted") {
+              queued += 1;
+              await db.createAuditEvent({ incidentId: incident.id, actorUserId: ctx.user.id, action: "push.provider_accepted", metadata: JSON.stringify({ platform: device.platform, provider: "expo", ticketIssued: Boolean(result.ticketId) }) });
+            } else {
+              failed += 1;
+              await db.updateSafetyAlertStatus(alertId, "failed");
+              await db.createAuditEvent({ incidentId: incident.id, actorUserId: ctx.user.id, action: result.status === "not-enabled" ? "push.not_enabled" : "push.failed", metadata: JSON.stringify({ platform: device.platform, provider: "expo" }) });
+            }
+          } catch {
+            failed += 1;
+            await db.updateSafetyAlertStatus(alertId, "failed");
+            await db.createAuditEvent({ incidentId: incident.id, actorUserId: ctx.user.id, action: "push.failed", metadata: JSON.stringify({ platform: device.platform, provider: "expo" }) });
+          }
+        }
+        return { status: isPushDeliveryEnabled() ? ("queued" as const) : ("not-enabled" as const), queued, failed };
+      }),
   }),
 });
 

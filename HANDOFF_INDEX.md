@@ -10,7 +10,7 @@ This is the master index for the SakhiSafe delivery package. The final archive c
 | Backend | `mobile-app/server/` | Express, tRPC, authentication, storage infrastructure, and SakhiSafe safety API foundation. |
 | Database | `mobile-app/drizzle/` | Drizzle schema, generated SQL migration, and the user/incident/device/capsule/audit data model. |
 | App configuration | `mobile-app/app.config.ts`, `mobile-app/package.json` | Brand, platform permissions, bundle configuration, and dependency lock file. |
-| Tests | `mobile-app/tests/` | Deterministic SOS lifecycle test coverage. |
+| Tests | `mobile-app/tests/` | Deterministic SOS lifecycle, app-configuration, and disabled-by-default push-foundation test coverage. |
 | Release notes | `android-release/`, `ios-release/`, `mobile-app/RELEASE_READINESS.md` | Store handoff requirements and boundaries. |
 
 ## Delivered meeting materials
@@ -29,6 +29,7 @@ This is the master index for the SakhiSafe delivery package. The final archive c
 | `SAKHISAFE_PRD.md` | Detailed product requirements, current capabilities, future controlled-pilot requirements, safety controls, technical baseline, and release gates. |
 | `SAKHISAFE_FINAL_HANDOFF.rtf` | Editable Microsoft Word-compatible final handoff document for meeting and partner review. |
 | `RESEARCH_SOURCE_NOTES.md` | Verified research-source notes used to support the literature and PRD. |
+| `PUSH_NOTIFICATION_CONFIGURATION.md` | APNs/FCM/EAS activation checklist, encrypted-token design, safeguards, and physical-device verification sequence. |
 
 ## What requires the owner or government partner
 

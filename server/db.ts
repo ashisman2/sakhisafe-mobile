@@ -1,4 +1,4 @@
-import { and, desc, eq } from "drizzle-orm";
+import { and, desc, eq, isNotNull } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
 import {
   deviceRegistrations,
@@ -72,7 +72,25 @@ export async function registerDevice(input: {
         status: "active",
         updatedAt: new Date(),
       },
-    });
+  });
+}
+
+export async function listActivePushDevicesForUser(userId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(deviceRegistrations).where(and(eq(deviceRegistrations.userId, userId), eq(deviceRegistrations.status, "active"), isNotNull(deviceRegistrations.tokenCiphertext)));
+}
+
+export async function createSafetyAlert(input: { id: string; incidentId: string; recipientUserId: number; channel: "push" }) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.insert(safetyAlerts).values({ ...input, status: "queued" });
+}
+
+export async function updateSafetyAlertStatus(alertId: string, status: "queued" | "failed") {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.update(safetyAlerts).set({ status, updatedAt: new Date() }).where(eq(safetyAlerts.id, alertId));
 }
 
 export async function createIncident(input: {
