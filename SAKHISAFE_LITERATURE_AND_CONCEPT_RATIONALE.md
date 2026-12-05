@@ -59,7 +59,7 @@ The future flow should be conservative: the user activates SOS; the mobile clien
 
 ## 6. Boundaries and non-claims
 
-The review build is **not** a live emergency-dispatch system. It does not currently provide background or lock-screen SOS activation, APNs/FCM push delivery, trusted-contact messaging, police referral, live responder maps, encrypted end-to-end mobile payloads, SMS/voice fallback, or a verified responder network. These are planned only where safety review, platform capability, credentials, legal basis, user consent, and partner governance are in place.
+The review build is **not** a live emergency-dispatch system. It does not currently provide background or lock-screen SOS activation, live APNs/FCM recipient dispatch, trusted-contact messaging, police referral, live responder maps, encrypted end-to-end mobile payloads, SMS/voice fallback, or a verified responder network. It does include an opt-in, authenticated device-registration foundation for future approved pilot alerts; provider delivery remains disabled by default. These capabilities are planned only where safety review, platform capability, credentials, legal basis, user consent, and partner governance are in place.
 
 Lock-screen activation must be handled carefully: iOS and Android restrict arbitrary lock-screen and background behaviour, and product claims must follow final platform capabilities and store policy. The current app implements an in-app emergency activation flow only.
 
