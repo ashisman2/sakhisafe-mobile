@@ -1,0 +1,108 @@
+name: Android APK test build
+
+on:
+  push:
+    branches:
+      - "**"
+    tags:
+      - "**"
+  workflow_dispatch:
+
+concurrency:
+  group: android-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  build-android-apk:
+    name: Build Android test APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    env:
+      # EXPO_PUBLIC_EAS_PROJECT_ID is a GitHub Actions variable, not a secret.
+      EXPO_PUBLIC_EAS_PROJECT_ID: ${{ vars.EXPO_PUBLIC_EAS_PROJECT_ID }}
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9.12.0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Validate project configuration
+        run: |
+          test -n "$EXPO_PUBLIC_EAS_PROJECT_ID" || {
+            echo "Missing the EXPO_PUBLIC_EAS_PROJECT_ID repository variable." >&2
+            exit 1
+          }
+          npx expo config --json >/tmp/sakhisafe-expo-config.json
+          node -e "const c=require('/tmp/sakhisafe-expo-config.json'); if(c.name !== 'SakhiSafe') throw new Error('Unexpected Expo app name: '+c.name); console.log('Validated', c.name, c.version)"
+
+      - name: Install EAS CLI
+        run: npm install --global eas-cli@latest
+
+      - name: Build APK with EAS preview profile
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          test -n "$EXPO_TOKEN" || {
+            echo "Missing the EXPO_TOKEN repository secret." >&2
+            exit 1
+          }
+          eas build \
+            --platform android \
+            --profile preview \
+            --non-interactive \
+            --wait \
+            --json > build-result.json
+
+      - name: Download the exact EAS APK artifact
+        run: |
+          BUILD_ID=$(node - <<'NODE'
+          const fs = require('fs');
+          const value = JSON.parse(fs.readFileSync('build-result.json', 'utf8'));
+          const build = Array.isArray(value) ? value[0] : value;
+          if (!build?.id) throw new Error('EAS did not return a build ID.');
+          process.stdout.write(build.id);
+          NODE
+          )
+          mkdir -p artifacts
+          eas build:download \
+            --platform android \
+            --id "$BUILD_ID" \
+            --output artifacts/SakhiSafe-android-test.apk
+          file artifacts/SakhiSafe-android-test.apk
+
+      - name: Upload APK as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SakhiSafe-android-test-${{ github.sha }}
+          path: artifacts/SakhiSafe-android-test.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Create a pre-release asset for tags
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            artifacts/SakhiSafe-android-test.apk \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "SakhiSafe Android test $GITHUB_REF_NAME" \
+            --prerelease \
+            --generate-notes

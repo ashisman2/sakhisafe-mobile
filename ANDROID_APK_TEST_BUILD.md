@@ -24,6 +24,18 @@ The equivalent command for the owner’s own authenticated workstation is:
 eas build --platform android --profile preview
 ```
 
+## GitHub Actions automation
+
+The repository includes `.github/workflows/android-apk.yml`. It runs on every branch push, tag push, or manual workflow dispatch. It builds the `preview` profile, uploads the APK as a 30-day workflow artifact, and—when the trigger is a tag—creates a GitHub **pre-release** with the APK attached. It never runs a Google Play submission command.
+
+Before enabling the workflow, configure these repository settings:
+
+- **Actions secret:** `EXPO_TOKEN`, created from the owner’s Expo/EAS account.
+- **Actions variable:** `EXPO_PUBLIC_EAS_PROJECT_ID`, containing the owner’s EAS project ID.
+- EAS Android credentials or a managed EAS Android keystore for the project.
+
+The workflow deliberately contains no tokens, keystores, signing files, or provider credentials. Do not put those values in YAML, source code, or GitHub variables.
+
 The current Sandbox does not run native release builds; the Dashboard or the owner’s authenticated build workstation must perform this step.
 
 ## Put the APK on GitHub
