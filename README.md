@@ -43,6 +43,10 @@ pnpm test
 pnpm build
 ```
 
+## Android test APK only
+
+The repository includes an EAS `preview` profile that produces an installable Android APK through internal distribution. This is for controlled testing only; it is **not** a Google Play Store submission. Follow [`ANDROID_APK_TEST_BUILD.md`](./ANDROID_APK_TEST_BUILD.md) to build the APK with the owner’s authenticated EAS account and upload it as a pre-release GitHub asset.
+
 ## Public-reuse guidance
 
 This repository is intentionally public and contains no signing keys, provider credentials, private tokens, production database values, or user records. Before deploying a fork:
